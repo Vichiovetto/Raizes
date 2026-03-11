@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anima — Estúdio de Bem-Estar Mental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+
+    /* === VARIÁVEIS === */
+    :root {
+      --terra:     #5C4033;
+      --argila:    #9C6B4E;
+      --areia:     #D4B896;
+      --creme:     #F5EDE0;
+      --palha:     #EAD9C0;
+      --musgo:     #4A5240;
+      --folha:     #6B7A58;
+      --cinza:     #8A8578;
+      --escuro:    #2A2018;
+      --display:   'Cormorant Garamond', serif;
+      --corpo:     'Jost', sans-serif;
+      --tr:        0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* === RESET === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--creme);
+      color: var(--escuro);
+      font-family: var(--corpo);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* === CURSOR BOLINHA VERDE === */
+    *, *::before, *::after {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='5' fill='%236B7A58'/%3E%3C/svg%3E") 6 6, auto !important;
+    }
+
+    /* === GRAIN OVERLAY === */
+    body::after {
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:1000;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+
+    /* =====================
+       NAV
+    ===================== */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:500;
+      display:flex; justify-content:space-between; align-items:center;
+      padding: 1.4rem 3.5rem;
+      transition: background var(--tr), border-color var(--tr);
+    }
+    nav.solid {
+      background: rgba(245,237,224,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--palha);
+    }
+    .logo {
+      display:flex; align-items:center; gap:.55rem;
+      text-decoration:none; font-family:var(--display);
+      font-size:1.45rem; font-weight:300; letter-spacing:.22em;
+      text-transform:uppercase; color:var(--terra);
+    }
+    .logo-badge {
+      width:26px; height:26px; border-radius:50%;
+      border:1.5px solid var(--argila);
+      display:flex; align-items:center; justify-content:center;
+      font-style:italic; font-size:.95rem; color:var(--argila);
+      line-height:1; flex-shrink:0; padding-bottom:1px;
+    }
+    .nav-links { display:flex; gap:2.5rem; list-style:none; }
+    .nav-links a {
+      font-size:.75rem; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--terra); text-decoration:none; position:relative;
+      transition:color var(--tr);
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-3px; left:0;
+      width:0; height:1px; background:var(--argila);
+      transition:width var(--tr);
+    }
+    .nav-links a:hover::after { width:100%; }
+    .nav-cta {
+      background:var(--terra) !important; color:var(--creme) !important;
+      padding:.45rem 1.3rem; border-radius:50px; transition:background var(--tr) !important;
+    }
+    .nav-cta:hover { background:var(--argila) !important; }
+    .nav-cta::after { display:none !important; }
+
+    /* =====================
+       HERO
+    ===================== */
+    .hero {
+      min-height:100vh; display:grid; grid-template-columns:1fr 1fr; overflow:hidden;
+    }
+    .hero-left {
+      display:flex; flex-direction:column; justify-content:center;
+      padding:9rem 4rem 6rem 6rem; position:relative; z-index:2;
+    }
+    .hero-tag {
+      font-size:.7rem; letter-spacing:.28em; text-transform:uppercase;
+      color:var(--folha); margin-bottom:2rem;
+      display:flex; align-items:center; gap:.8rem;
+      opacity:0; animation: upIn .8s .2s forwards;
+    }
+    .hero-tag::before { content:''; display:inline-block; width:2rem; height:1px; background:var(--folha); }
+    .hero-h1 {
+      font-family:var(--display); font-size:clamp(3.2rem,5.5vw,5.2rem);
+      font-weight:300; line-height:1.07; color:var(--terra);
+      margin-bottom:1.8rem;
+      opacity:0; animation: upIn .9s .4s forwards;
+    }
+    .hero-h1 em { font-style:italic; color:var(--argila); display:block; }
+    .hero-sub {
+      font-size:.95rem; color:var(--cinza); max-width:390px;
+      line-height:1.85; margin-bottom:2.8rem;
+      opacity:0; animation: upIn .9s .6s forwards;
+    }
+    .hero-btns {
+      display:flex; gap:1.2rem; align-items:center;
+      opacity:0; animation: upIn .9s .8s forwards;
+    }
+    .btn-p {
+      background:var(--terra); color:var(--creme);
+      padding:.95rem 2.1rem; border-radius:50px;
+      font-family:var(--corpo); font-size:.8rem; font-weight:400;
+      letter-spacing:.15em; text-transform:uppercase;
+      text-decoration:none; cursor:none;
+      transition:background var(--tr), transform var(--tr);
+    }
+    .btn-p:hover { background:var(--argila); transform:translateY(-2px); }
+    .btn-s {
+      color:var(--terra); font-size:.8rem; letter-spacing:.12em;
+      text-transform:uppercase; text-decoration:none;
+      display:flex; align-items:center; gap:.6rem;
+      transition:gap var(--tr);
+    }
+    .btn-s:hover { gap:1rem; }
+
+    .hero-right { position:relative; overflow:hidden; }
+    .hero-bg {
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse at 30% 65%, rgba(156,107,78,.2) 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 20%, rgba(107,122,88,.15) 0%, transparent 50%),
+        linear-gradient(155deg, var(--palha) 0%, var(--areia) 55%, var(--argila) 100%);
+    }
+    .hero-ring {
+      position:absolute; top:11%; left:8%;
+      width:210px; height:210px; border-radius:50%;
+      border:1px solid rgba(92,64,51,.18);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .hero-ring span {
+      font-size:.62rem; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--terra); opacity:.4; text-align:center;
+      line-height:2; padding:2.5rem;
+    }
+    .hero-plant {
+      position:absolute; bottom:0; right:-1.5rem; width:78%;
+      opacity:0; animation: fadeIn 1.2s .5s forwards;
+    }
+    .scroll-hint {
+      position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:.5rem;
+      opacity:0; animation: fadeIn 1s 1.6s forwards;
+    }
+    .scroll-hint-line {
+      width:1.5px; height:56px;
+      background: linear-gradient(to bottom, var(--terra), transparent);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    .scroll-hint-text {
+      font-size:.66rem; letter-spacing:.28em; text-transform:uppercase;
+      color:var(--terra); font-weight:400; writing-mode:vertical-rl;
+    }
+
+    /* =====================
+       MANIFESTO
+    ===================== */
+    .manifesto {
+      padding:8rem 6rem; background:var(--palha);
+      display:grid; grid-template-columns:1fr 2fr; gap:6rem;
+      align-items:start; position:relative; overflow:hidden;
+    }
+    .manifesto::before {
+      content:'"'; position:absolute; top:2rem; right:4rem;
+      font-family:var(--display); font-size:18rem;
+      color:rgba(92,64,51,.05); line-height:1; user-select:none;
+    }
+    .manifesto-label {
+      font-size:.7rem; letter-spacing:.25em; text-transform:uppercase;
+      color:var(--folha); padding-top:.4rem;
+    }
+    .manifesto-quote {
+      font-family:var(--display); font-size:clamp(1.55rem,2.7vw,2.3rem);
+      font-weight:300; line-height:1.55; color:var(--terra);
+    }
+    .manifesto-quote em { font-style:italic; color:var(--argila); }
+    .manifesto-sig { margin-top:2.5rem; display:flex; align-items:center; gap:1.4rem; }
+    .sig-line { width:2.8rem; height:1px; background:var(--argila); }
+    .sig-text { font-size:.8rem; letter-spacing:.1em; color:var(--cinza); }
+
+    /* =====================
+       SERVIÇOS
+    ===================== */
+    .servicos { padding:8rem 6rem; }
+    .sec-head {
+      display:flex; justify-content:space-between;
+      align-items:flex-end; margin-bottom:4.5rem;
+    }
+    .sec-title {
+      font-family:var(--display); font-size:clamp(2rem,4vw,3.4rem);
+      font-weight:300; color:var(--terra); line-height:1.15;
+    }
+    .sec-title em { font-style:italic; color:var(--argila); }
+    .sec-desc { max-width:290px; font-size:.86rem; color:var(--cinza); line-height:1.8; }
+
+    .cards-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+
+    .card {
+      background:var(--palha); padding:2.8rem 2.4rem;
+      position:relative; overflow:hidden;
+      transition:background var(--tr); cursor:none;
+    }
+    .card:hover { background:var(--areia); }
+    .card:hover .card-arrow { opacity:1; transform:translateX(0); }
+    .card:hover .card-num { opacity:1; }
+
+    .card-num {
+      font-family:var(--display); font-size:4.5rem; font-weight:300;
+      color:rgba(92,64,51,.07); line-height:1; margin-bottom:1.2rem;
+      opacity:.5; transition:opacity var(--tr);
+    }
+    .card-title {
+      font-family:var(--display); font-size:1.45rem; font-weight:400;
+      color:var(--terra); margin-bottom:.9rem; line-height:1.3;
+      display:flex; align-items:center; gap:.5rem;
+    }
+    .card-icon { font-size:1rem; }
+    .card-body { font-size:.84rem; color:var(--cinza); line-height:1.85; margin-bottom:1.8rem; }
+    .card-arrow {
+      font-size:1.1rem; color:var(--argila);
+      opacity:0; transform:translateX(-10px);
+      transition:all var(--tr); display:block;
+    }
+
+    /* Stat boxes */
+    .stat-boxes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .stat-box {
+      height: 155px; width: 280px; display: flex;
+      align-items: center; padding: 2rem 2.5rem; flex-shrink: 0;
+    }
+    .stat-box-dark {
+      background: linear-gradient(135deg, var(--argila), var(--terra));
+      justify-content: flex-start; align-items: flex-end;
+      position: relative; z-index: 1;
+      transform: translateY(-7px);
+    }
+    .stat-box-light {
+      background: var(--palha); border: 1px solid var(--areia);
+      justify-content: center; align-items: center;
+      margin-left: -10px; position: relative; z-index: 2;
+      transform: translateY(7px);
+    }
+    .stat-num {
+      font-family:var(--display); font-size:2.8rem; font-weight:300;
+      color:var(--creme); line-height:1; display:block;
+    }
+    .stat-label {
+      font-size:.72rem; color:rgba(245,237,224,.65);
+      letter-spacing:.08em; margin-top:.2rem;
+    }
+    .stat-circle {
+      width:96px; height:96px; border-radius:50%;
+      border:1px solid var(--argila);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .stat-circle-text {
+      font-size:.62rem; letter-spacing:.15em; text-transform:uppercase;
+      color:var(--terra); text-align:center; line-height:1.7;
+    }
+
+    /* =====================
+       DEPOIMENTOS
+    ===================== */
+    .depoimentos {
+      padding:8rem 6rem; background:var(--terra);
+      position:relative; overflow:hidden;
+    }
+    .depoimentos::before {
+      content:''; position:absolute; top:-80px; right:-80px;
+      width:440px; height:440px; border-radius:50%;
+      border:70px solid rgba(255,255,255,.03);
+    }
+    .depoimentos .sec-title,
+    .depoimentos .sec-desc { color:var(--areia); }
+    .depoimentos .sec-title em { color:var(--palha); }
+
+    .dep-slider { margin-top:4rem; }
+    .dep { display:none; }
+    .dep.on {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:6rem; align-items:center;
+      animation:fadeIn .5s ease forwards;
+    }
+    .dep-quote {
+      font-family:var(--display); font-size:clamp(1.25rem,2.4vw,1.9rem);
+      font-style:italic; font-weight:300; color:var(--creme); line-height:1.65;
+    }
+    .dep-name {
+      font-family:var(--display); font-size:1.35rem;
+      font-weight:400; color:var(--areia); display:block;
+    }
+    .dep-info {
+      font-size:.75rem; letter-spacing:.15em;
+      text-transform:uppercase; color:var(--argila); margin-top:.3rem; display:block;
+    }
+    .dep-box {
+      margin-top:1.5rem; padding:1.4rem;
+      background:rgba(255,255,255,.05);
+      border-left:2px solid var(--argila);
+    }
+    .dep-stat {
+      font-family:var(--display); font-size:2.3rem;
+      font-weight:300; color:var(--areia); display:block;
+    }
+    .dep-stat-label { font-size:.8rem; color:var(--cinza); margin-top:.15rem; display:block; }
+
+    .dep-controls { display:flex; gap:.8rem; margin-top:3rem; }
+    .dep-btn {
+      width:38px; height:38px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.2); background:transparent;
+      color:var(--creme); font-size:1rem; cursor:none;
+      display:flex; align-items:center; justify-content:center;
+      transition:all var(--tr);
+    }
+    .dep-btn:hover { background:var(--argila); border-color:var(--argila); }
+
+    /* =====================
+       PLANOS
+    ===================== */
+    .planos { padding:8rem 6rem; background:var(--palha); }
+    .planos .sec-head { margin-bottom:4rem; }
+
+    .planos-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+
+    .plano {
+      background:var(--creme); padding:3rem 2.5rem;
+      transition:transform var(--tr); cursor:none; position:relative;
+    }
+    .plano:hover { transform:translateY(-7px); }
+    .plano.em-destaque {
+      background:var(--terra); transform:translateY(-14px);
+    }
+    .plano-badge {
+      font-size:.63rem; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--argila); margin-bottom:1.4rem; display:block;
+    }
+    .em-destaque .plano-badge { color:var(--areia); }
+    .plano-nome {
+      font-family:var(--display); font-size:1.9rem;
+      font-weight:300; color:var(--terra); margin-bottom:.4rem;
+    }
+    .em-destaque .plano-nome { color:var(--creme); }
+    .plano-preco {
+      font-family:var(--display); font-size:2.8rem;
+      font-weight:300; color:var(--argila); line-height:1; margin:1.4rem 0;
+    }
+    .em-destaque .plano-preco { color:var(--areia); }
+    .plano-preco sup { font-size:1.1rem; vertical-align:super; }
+    .plano-preco sub { font-size:.85rem; color:var(--cinza); }
+    .em-destaque .plano-preco sub { color:rgba(245,237,224,.45); }
+    .plano-div { width:100%; height:1px; background:var(--areia); margin:1.4rem 0; }
+    .em-destaque .plano-div { background:rgba(255,255,255,.15); }
+    .plano-lista { list-style:none; display:flex; flex-direction:column; gap:.85rem; margin-bottom:2.4rem; }
+    .plano-lista li {
+      font-size:.83rem; color:var(--cinza);
+      display:flex; align-items:center; gap:.75rem;
+    }
+    .em-destaque .plano-lista li { color:rgba(245,237,224,.72); }
+    .plano-lista li::before { content:'✦'; font-size:.55rem; color:var(--argila); flex-shrink:0; }
+    .em-destaque .plano-lista li::before { color:var(--areia); }
+    .plano-btn {
+      width:100%; padding:.95rem; border:1px solid var(--terra);
+      background:transparent; color:var(--terra);
+      font-family:var(--corpo); font-size:.76rem; font-weight:400;
+      letter-spacing:.18em; text-transform:uppercase;
+      cursor:none; transition:all var(--tr); border-radius:2px;
+    }
+    .plano-btn:hover { background:var(--terra); color:var(--creme); }
+    .em-destaque .plano-btn { background:var(--areia); border-color:var(--areia); color:var(--terra); }
+    .em-destaque .plano-btn:hover { background:var(--creme); }
+
+    /* =====================
+       CTA FINAL
+    ===================== */
+    .cta {
+      padding:10rem 6rem; text-align:center;
+      position:relative; overflow:hidden; background:var(--creme);
+    }
+    .cta::before {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse at 50% 50%, rgba(156,107,78,.1) 0%, transparent 68%);
+    }
+    .cta-word {
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      font-family:var(--display); font-size:clamp(5rem,13vw,12rem);
+      font-weight:300; color:rgba(92,64,51,.065);
+      white-space:nowrap; user-select:none; letter-spacing:-.02em;
+    }
+    .cta-inner { position:relative; z-index:2; }
+    .cta-inner .sec-title { font-size:clamp(2rem,5vw,4rem); margin-bottom:1.4rem; }
+    .cta-sub {
+      font-size:.97rem; color:var(--cinza);
+      max-width:480px; margin:0 auto 2.8rem; line-height:1.85;
+    }
+    .cta-btn {
+      display:inline-flex; align-items:center; gap:.9rem;
+      background:var(--terra); color:var(--creme);
+      padding:1.2rem 2.9rem; border-radius:50px;
+      text-decoration:none; font-size:.83rem; font-weight:400;
+      letter-spacing:.15em; text-transform:uppercase;
+      transition:all var(--tr); cursor:none;
+    }
+    .cta-btn:hover { background:var(--argila); transform:scale(1.04); }
+    .cta-foot {
+      margin-top:2.8rem; font-size:.78rem;
+      color:var(--cinza); letter-spacing:.1em;
+    }
+
+    /* =====================
+       RODAPÉ
+    ===================== */
+    footer {
+      background:var(--escuro); padding:5rem 6rem 3rem;
+      color:rgba(245,237,224,.45);
+    }
+    .footer-grid {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:4rem; margin-bottom:4rem;
+    }
+    .footer-logo {
+      font-family:var(--display); font-size:1.85rem; font-weight:300;
+      color:var(--creme); text-decoration:none; display:flex;
+      align-items:center; gap:.5rem; margin-bottom:1rem;
+      letter-spacing:.2em; text-transform:uppercase;
+    }
+    .footer-logo .logo-badge {
+      border-color:var(--areia); color:var(--areia);
+      width:22px; height:22px; font-size:.85rem;
+    }
+    .footer-desc { font-size:.8rem; line-height:1.85; max-width:250px; margin-bottom:1.8rem; }
+    .social { display:flex; gap:.8rem; }
+    .social a {
+      width:34px; height:34px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.14);
+      display:flex; align-items:center; justify-content:center;
+      font-size:.75rem; color:rgba(245,237,224,.5);
+      text-decoration:none; transition:all var(--tr); cursor:none;
+    }
+    .social a:hover { border-color:var(--argila); color:var(--areia); }
+    .footer-col h4 {
+      font-size:.7rem; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--areia); margin-bottom:1.4rem; font-weight:400;
+    }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:.75rem; }
+    .footer-col ul a {
+      font-size:.83rem; color:rgba(245,237,224,.4);
+      text-decoration:none; transition:color var(--tr);
+    }
+    .footer-col ul a:hover { color:var(--areia); }
+    .footer-div { height:1px; background:rgba(255,255,255,.07); margin-bottom:1.8rem; }
+    .footer-base {
+      display:flex; justify-content:space-between; font-size:.73rem; letter-spacing:.07em;
+    }
+
+    /* =====================
+       ANIMAÇÕES
+    ===================== */
+    @keyframes upIn {
+      from { opacity:0; transform:translateY(22px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity:0; }
+      to   { opacity:1; }
+    }
+    @keyframes spin {
+      from { transform:rotate(0deg); }
+      to   { transform:rotate(360deg); }
+    }
+    @keyframes pulse {
+      0%,100% { transform:scaleY(1); opacity:1; }
+      50%      { transform:scaleY(.55); opacity:.3; }
+    }
+
+    /* =====================
+       RESPONSIVO
+    ===================== */
+    @media (max-width:900px) {
+      nav { padding:1.2rem 1.5rem; }
+      .nav-links { display:none; }
+      .hero { grid-template-columns:1fr; }
+      .hero-left { padding:8rem 2rem 4rem; }
+      .hero-right { height:55vw; min-height:280px; }
+      .hero-ring { display:none; }
+      .manifesto { grid-template-columns:1fr; gap:2rem; padding:5rem 2rem; }
+      .servicos, .planos, .cta { padding:5rem 2rem; }
+      .sec-head { flex-direction:column; align-items:flex-start; gap:1rem; }
+      .cards-grid { grid-template-columns:1fr; }
+      .stat-boxes { grid-template-columns:1fr; }
+      .planos-grid { grid-template-columns:1fr; gap:1rem; }
+      .plano.em-destaque { transform:none; }
+      .depoimentos { padding:5rem 2rem; }
+      .dep.on { grid-template-columns:1fr; gap:2rem; }
+      .footer-grid { grid-template-columns:1fr 1fr; gap:2.5rem; }
+      footer { padding:4rem 2rem 2rem; }
+      #cur, #cura { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cur"></div>
+  <div id="cura"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="logo">
+      <span class="logo-badge">a</span>Anima
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#depoimentos">Histórias</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#contato" class="nav-cta">Começar Agora</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Estúdio de Bem-Estar Mental</div>
+      <h1 class="hero-h1">
+        Volte para<br>
+        <em>dentro de si.</em>
+      </h1>
+      <p class="hero-sub">
+        Um espaço terapêutico onde a cura começa pelo silêncio, e o crescimento brota do lugar mais verdadeiro que você tem.
+      </p>
+      <div class="hero-btns">
+        <a href="#contato" class="btn-p">Agendar sessão</a>
+        <a href="#servicos" class="btn-s">Conhecer serviços →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-bg"></div>
+      <div class="hero-ring">
+        <span>bem-estar · mente · corpo · espírito · natureza · equilíbrio</span>
+      </div>
+
+      <svg class="hero-plant" viewBox="0 0 500 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M250 680 Q240 500 260 300 Q270 150 250 50" stroke="rgba(92,64,51,0.35)" stroke-width="2.5" fill="none"/>
+        <path d="M250 500 Q180 430 120 440 Q170 380 250 420" fill="rgba(107,122,88,0.25)" stroke="rgba(74,82,64,0.3)" stroke-width="1"/>
+        <path d="M260 420 Q340 350 390 360 Q330 300 255 350" fill="rgba(107,122,88,0.2)" stroke="rgba(74,82,64,0.3)" stroke-width="1"/>
+        <path d="M245 320 Q170 260 140 250 Q185 200 248 280" fill="rgba(107,122,88,0.22)" stroke="rgba(74,82,64,0.3)" stroke-width="1"/>
+        <path d="M255 250 Q330 190 360 180 Q310 135 252 210" fill="rgba(107,122,88,0.18)" stroke="rgba(74,82,64,0.3)" stroke-width="1"/>
+        <path d="M248 180 Q200 130 175 115 Q210 80 250 155" fill="rgba(107,122,88,0.15)" stroke="rgba(74,82,64,0.3)" stroke-width="1"/>
+        <circle cx="252" cy="52" r="22" fill="rgba(156,107,78,0.3)" stroke="rgba(92,64,51,0.3)" stroke-width="1"/>
+        <circle cx="252" cy="52" r="12" fill="rgba(156,107,78,0.4)"/>
+        <path d="M250 680 Q220 700 180 720" stroke="rgba(92,64,51,0.2)" stroke-width="1.5" fill="none"/>
+        <path d="M250 680 Q270 710 310 725" stroke="rgba(92,64,51,0.2)" stroke-width="1.5" fill="none"/>
+        <circle cx="170" cy="438" r="3" fill="rgba(156,107,78,0.4)"/>
+        <circle cx="355" cy="352" r="3" fill="rgba(156,107,78,0.4)"/>
+        <circle cx="148" cy="248" r="2.5" fill="rgba(156,107,78,0.35)"/>
+        <circle cx="345" cy="178" r="2.5" fill="rgba(156,107,78,0.35)"/>
+      </svg>
+
+      <div class="scroll-hint">
+        <div class="scroll-hint-line"></div>
+        <span class="scroll-hint-text">rolar</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto">
+    <div class="manifesto-label">Nosso Manifesto</div>
+    <div>
+      <p class="manifesto-quote">
+        Vivemos em um mundo que pede mais velocidade, mais produção, mais barulho. Aqui, nós fazemos o <em>movimento contrário</em>. Acreditamos que a cura não está lá fora — ela germina quando você para, respira e se reconecta com sua natureza mais profunda.
+      </p>
+      <div class="manifesto-sig">
+        <div class="sig-line"></div>
+        <span class="sig-text">Dra. Marina Falcão — Fundadora da Anima</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="servicos" id="servicos">
+    <div class="sec-head">
+      <h2 class="sec-title">Caminhos para o<br><em>florescimento</em></h2>
+      <p class="sec-desc">Cada pessoa é um ecossistema único. Nossas práticas se adaptam ao seu ritmo e necessidades.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3 class="card-title"><span class="card-icon">🌿</span> Terapia Individual</h3>
+        <p class="card-body">Sessões de psicoterapia integrativa com foco na reconexão interna. Um espaço seguro para desabrochar sem julgamentos.</p>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3 class="card-title"><span class="card-icon">🌱</span> Grupo de Consciência</h3>
+        <p class="card-body">Encontros semanais onde respiração, meditação e escuta ativa constroem pertencimento e cura coletiva.</p>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3 class="card-title"><span class="card-icon">🍃</span> Retiro de Silêncio</h3>
+        <p class="card-body">Imersões de 1 a 3 dias em natureza. Desconexão total do digital para reconectar com o essencial de quem você é.</p>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <h3 class="card-title"><span class="card-icon">🌊</span> Movimento Somático</h3>
+        <p class="card-body">Práticas corporais que integram emoções ao corpo. Dança livre, yoga terapêutico e liberação de traumas via movimento.</p>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card">
+        <div class="card-num">05</div>
+        <h3 class="card-title"><span class="card-icon">📓</span> Diário Terapêutico</h3>
+        <p class="card-body">Programa guiado de escrita reflexiva com encontros quinzenais. Transforme palavras em autoconhecimento profundo.</p>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card">
+        <div class="card-num">06</div>
+        <h3 class="card-title"><span class="card-icon">✦</span> Jornada Personalizada</h3>
+        <p class="card-body">Um programa sob medida desenhado para você. Combinamos as práticas mais adequadas ao seu momento de vida.</p>
+        <span class="card-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="stat-boxes">
+      <div class="stat-box stat-box-dark">
+        <div>
+          <span class="stat-num">93%</span>
+          <span class="stat-label">relatam melhora significativa após 3 meses</span>
+        </div>
+      </div>
+      <div class="stat-box stat-box-light">
+        <div class="stat-circle">
+          <span class="stat-circle-text">Método<br>Anima</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="depoimentos" id="depoimentos">
+    <div class="sec-head">
+      <h2 class="sec-title">Histórias de<br><em>transformação</em></h2>
+      <p class="sec-desc">Cada pessoa que passa pela Anima carrega consigo uma semente plantada.</p>
+    </div>
+
+    <div class="dep-slider">
+      <div class="dep on" id="d0">
+        <blockquote class="dep-quote">
+          "Cheguei à Anima esgotada, sem conseguir me reconhecer. Em seis meses, aprendi que descanso não é fraqueza — é a raiz de tudo que construímos."
+        </blockquote>
+        <div>
+          <span class="dep-name">Camila Rodrigues</span>
+          <span class="dep-info">Designer, 34 anos · São Paulo</span>
+          <div class="dep-box">
+            <span class="dep-stat">8 meses</span>
+            <span class="dep-stat-label">de jornada na Anima</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep" id="d1">
+        <blockquote class="dep-quote">
+          "O retiro de silêncio foi a experiência mais intensa da minha vida. Três dias sem telefone me devolveram algo que eu não sabia que tinha perdido: a mim mesmo."
+        </blockquote>
+        <div>
+          <span class="dep-name">Rafael Mendes</span>
+          <span class="dep-info">Executivo, 41 anos · Belo Horizonte</span>
+          <div class="dep-box">
+            <span class="dep-stat">2 retiros</span>
+            <span class="dep-stat-label">e terapia individual semanal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep" id="d2">
+        <blockquote class="dep-quote">
+          "Nunca pensei que escrever poderia ser terapêutico assim. O programa do Diário me ajudou a entender padrões que carregava há décadas."
+        </blockquote>
+        <div>
+          <span class="dep-name">Lívia Santos</span>
+          <span class="dep-info">Professora, 29 anos · Curitiba</span>
+          <div class="dep-box">
+            <span class="dep-stat">12 semanas</span>
+            <span class="dep-stat-label">do programa Diário Terapêutico</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dep-controls">
+      <button class="dep-btn" onclick="slide(-1)">←</button>
+      <button class="dep-btn" onclick="slide(1)">→</button>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="planos" id="planos">
+    <div class="sec-head">
+      <h2 class="sec-title">Escolha seu<br><em>caminho</em></h2>
+      <p class="sec-desc">Transparência total. Sem contratos longos, sem surpresas.</p>
+    </div>
+
+    <div class="planos-grid">
+      <div class="plano">
+        <span class="plano-badge">✦ Essencial</span>
+        <h3 class="plano-nome">Semente</h3>
+        <div class="plano-preco"><sup>R$</sup>290<sub>/mês</sub></div>
+        <div class="plano-div"></div>
+        <ul class="plano-lista">
+          <li>2 sessões individuais/mês</li>
+          <li>Acesso ao grupo semanal</li>
+          <li>Material de apoio digital</li>
+          <li>Suporte por mensagem</li>
+        </ul>
+        <button class="plano-btn">Começar</button>
+      </div>
+
+      <div class="plano em-destaque">
+        <span class="plano-badge">✦ Mais Popular</span>
+        <h3 class="plano-nome">Raiz</h3>
+        <div class="plano-preco"><sup>R$</sup>490<sub>/mês</sub></div>
+        <div class="plano-div"></div>
+        <ul class="plano-lista">
+          <li>4 sessões individuais/mês</li>
+          <li>Acesso ao grupo semanal</li>
+          <li>1 sessão somática/mês</li>
+          <li>Diário terapêutico guiado</li>
+          <li>Suporte prioritário</li>
+        </ul>
+        <button class="plano-btn">Começar</button>
+      </div>
+
+      <div class="plano">
+        <span class="plano-badge">✦ Completo</span>
+        <h3 class="plano-nome">Floresta</h3>
+        <div class="plano-preco"><sup>R$</sup>890<sub>/mês</sub></div>
+        <div class="plano-div"></div>
+        <ul class="plano-lista">
+          <li>Sessões ilimitadas</li>
+          <li>Todos os grupos e práticas</li>
+          <li>1 retiro de silêncio/ano</li>
+          <li>Jornada 100% personalizada</li>
+          <li>Comunidade VIP</li>
+        </ul>
+        <button class="plano-btn">Começar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contato">
+    <div class="cta-word">florescer</div>
+    <div class="cta-inner">
+      <h2 class="sec-title">Pronto para<br><em>voltar para si?</em></h2>
+      <p class="cta-sub">
+        A primeira sessão é gratuita. Sem compromisso. Apenas uma conversa para ver se a Anima é o lugar certo para o seu momento.
+      </p>
+      <a href="#" class="cta-btn">Agendar sessão gratuita ✦</a>
+      <p class="cta-foot">📞 (11) 91234-5678 &nbsp;·&nbsp; ✉ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2b44426b4a4542464a05484446054959">[email&#160;protected]</a> &nbsp;·&nbsp; São Paulo, SP</p>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="footer-logo">
+          <span class="logo-badge">a</span>Anima
+        </a>
+        <p class="footer-desc">Um estúdio de bem-estar mental onde cura e crescimento brotam da essência de quem você é.</p>
+        <div class="social">
+          <a href="#">ig</a>
+          <a href="#">yt</a>
+          <a href="#">sp</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#">Terapia Individual</a></li>
+          <li><a href="#">Grupo de Consciência</a></li>
+          <li><a href="#">Retiro de Silêncio</a></li>
+          <li><a href="#">Movimento Somático</a></li>
+          <li><a href="#">Diário Terapêutico</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Saiba Mais</h4>
+        <ul>
+          <li><a href="#">Nossa História</a></li>
+          <li><a href="#">Nosso Método</a></li>
+          <li><a href="#">Nossa Equipe</a></li>
+          <li><a href="#">Depoimentos</a></li>
+          <li><a href="#">Blog Anima</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="#">Agendar Sessão</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Perguntas Frequentes</a></li>
+          <li><a href="#">Trabalhe Conosco</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-div"></div>
+    <div class="footer-base">
+      <span>© 2025 Anima Estúdio de Bem-Estar Mental. Todos os direitos reservados.</span>
+      <span>Feito com ✦ em São Paulo</span>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Navbar
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('solid', window.scrollY > 50);
+    });
+
+    // Slider de depoimentos
+    let cur_dep = 0;
+    const deps = document.querySelectorAll('.dep');
+    function slide(
