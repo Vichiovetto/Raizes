@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anima — Estúdio de Bem-Estar Mental</title>
+  <title>Raízes — Estúdio de Bem-Estar Mental</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -63,11 +63,12 @@
       border-bottom: 1px solid var(--palha);
     }
     .logo {
-      display:flex; align-items:center; gap:.55rem;
+      display:flex; align-items:center; gap:.7rem;
       text-decoration:none; font-family:var(--display);
-      font-size:1.45rem; font-weight:300; letter-spacing:.22em;
+      font-size:1.5rem; font-weight:300; letter-spacing:.18em;
       text-transform:uppercase; color:var(--terra);
     }
+    .logo-icon { flex-shrink:0; display:block; }
     .logo-badge {
       width:26px; height:26px; border-radius:50%;
       border:1.5px solid var(--argila);
@@ -455,13 +456,12 @@
     .footer-logo {
       font-family:var(--display); font-size:1.85rem; font-weight:300;
       color:var(--creme); text-decoration:none; display:flex;
-      align-items:center; gap:.5rem; margin-bottom:1rem;
-      letter-spacing:.2em; text-transform:uppercase;
+      align-items:center; gap:.6rem; margin-bottom:1rem;
+      letter-spacing:.18em; text-transform:uppercase;
     }
-    .footer-logo .logo-badge {
-      border-color:var(--areia); color:var(--areia);
-      width:22px; height:22px; font-size:.85rem;
-    }
+    .footer-logo .logo-icon path,
+    .footer-logo .logo-icon line { stroke:var(--areia); }
+    .footer-logo .logo-icon circle { fill:var(--areia); }
     .footer-desc { font-size:.8rem; line-height:1.85; max-width:250px; margin-bottom:1.8rem; }
     .social { display:flex; gap:.8rem; }
     .social a {
@@ -540,7 +540,27 @@
   <!-- NAV -->
   <nav id="nav">
     <a href="#" class="logo">
-      <span class="logo-badge">a</span>Anima
+      <svg class="logo-icon" width="28" height="30" viewBox="0 0 28 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- tronco central -->
+        <line x1="14" y1="2" x2="14" y2="16" stroke="#9C6B4E" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- raiz central desce -->
+        <line x1="14" y1="16" x2="14" y2="27" stroke="#9C6B4E" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- raiz esquerda -->
+        <path d="M14 20 Q9 22 6 27" stroke="#9C6B4E" stroke-width="1" stroke-linecap="round" fill="none"/>
+        <!-- raiz direita -->
+        <path d="M14 20 Q19 22 22 27" stroke="#9C6B4E" stroke-width="1" stroke-linecap="round" fill="none"/>
+        <!-- raminho esq menor -->
+        <path d="M14 23 Q11 24 9 27" stroke="#9C6B4E" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.6"/>
+        <!-- raminho dir menor -->
+        <path d="M14 23 Q17 24 19 27" stroke="#9C6B4E" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.6"/>
+        <!-- folha esquerda -->
+        <path d="M14 8 Q8 5 7 9 Q10 12 14 10" fill="#6B7A58" opacity="0.75"/>
+        <!-- folha direita -->
+        <path d="M14 8 Q20 5 21 9 Q18 12 14 10" fill="#6B7A58" opacity="0.75"/>
+        <!-- ponto no topo -->
+        <circle cx="14" cy="2" r="1.5" fill="#9C6B4E"/>
+      </svg>
+      Raízes
     </a>
     <ul class="nav-links">
       <li><a href="#servicos">Serviços</a></li>
@@ -606,7 +626,7 @@
       </p>
       <div class="manifesto-sig">
         <div class="sig-line"></div>
-        <span class="sig-text">Dra. Marina Falcão — Fundadora da Anima</span>
+        <span class="sig-text">Dra. Marina Falcão — Fundadora do Raízes</span>
       </div>
     </div>
   </section>
@@ -666,7 +686,7 @@
       </div>
       <div class="stat-box stat-box-light">
         <div class="stat-circle">
-          <span class="stat-circle-text">Método<br>Anima</span>
+          <span class="stat-circle-text">Método<br>Raízes</span>
         </div>
       </div>
     </div>
@@ -676,20 +696,20 @@
   <section class="depoimentos" id="depoimentos">
     <div class="sec-head">
       <h2 class="sec-title">Histórias de<br><em>transformação</em></h2>
-      <p class="sec-desc">Cada pessoa que passa pela Anima carrega consigo uma semente plantada.</p>
+      <p class="sec-desc">Cada pessoa que passa pelo Raízes carrega consigo uma semente plantada.</p>
     </div>
 
     <div class="dep-slider">
       <div class="dep on" id="d0">
         <blockquote class="dep-quote">
-          "Cheguei à Anima esgotada, sem conseguir me reconhecer. Em seis meses, aprendi que descanso não é fraqueza — é a raiz de tudo que construímos."
+          "Cheguei ao Raízes esgotada, sem conseguir me reconhecer. Em seis meses, aprendi que descanso não é fraqueza — é a raiz de tudo que construímos."
         </blockquote>
         <div>
           <span class="dep-name">Camila Rodrigues</span>
           <span class="dep-info">Designer, 34 anos · São Paulo</span>
           <div class="dep-box">
             <span class="dep-stat">8 meses</span>
-            <span class="dep-stat-label">de jornada na Anima</span>
+            <span class="dep-stat-label">de jornada no Raízes</span>
           </div>
         </div>
       </div>
@@ -789,7 +809,7 @@
     <div class="cta-inner">
       <h2 class="sec-title">Pronto para<br><em>voltar para si?</em></h2>
       <p class="cta-sub">
-        A primeira sessão é gratuita. Sem compromisso. Apenas uma conversa para ver se a Anima é o lugar certo para o seu momento.
+        A primeira sessão é gratuita. Sem compromisso. Apenas uma conversa para ver se o Raízes é o lugar certo para o seu momento.
       </p>
       <a href="#" class="cta-btn">Agendar sessão gratuita ✦</a>
       <p class="cta-foot">📞 (11) 91234-5678 &nbsp;·&nbsp; ✉ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2b44426b4a4542464a05484446054959">[email&#160;protected]</a> &nbsp;·&nbsp; São Paulo, SP</p>
@@ -801,7 +821,18 @@
     <div class="footer-grid">
       <div>
         <a href="#" class="footer-logo">
-          <span class="logo-badge">a</span>Anima
+          <svg class="logo-icon" width="24" height="26" viewBox="0 0 28 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="14" y1="2" x2="14" y2="16" stroke="#D4B896" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="14" y1="16" x2="14" y2="27" stroke="#D4B896" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M14 20 Q9 22 6 27" stroke="#D4B896" stroke-width="1" stroke-linecap="round" fill="none"/>
+            <path d="M14 20 Q19 22 22 27" stroke="#D4B896" stroke-width="1" stroke-linecap="round" fill="none"/>
+            <path d="M14 23 Q11 24 9 27" stroke="#D4B896" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.6"/>
+            <path d="M14 23 Q17 24 19 27" stroke="#D4B896" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.6"/>
+            <path d="M14 8 Q8 5 7 9 Q10 12 14 10" fill="#D4B896" opacity="0.6"/>
+            <path d="M14 8 Q20 5 21 9 Q18 12 14 10" fill="#D4B896" opacity="0.6"/>
+            <circle cx="14" cy="2" r="1.5" fill="#D4B896"/>
+          </svg>
+          Raízes
         </a>
         <p class="footer-desc">Um estúdio de bem-estar mental onde cura e crescimento brotam da essência de quem você é.</p>
         <div class="social">
@@ -827,7 +858,7 @@
           <li><a href="#">Nosso Método</a></li>
           <li><a href="#">Nossa Equipe</a></li>
           <li><a href="#">Depoimentos</a></li>
-          <li><a href="#">Blog Anima</a></li>
+          <li><a href="#">Blog Raízes</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -842,7 +873,7 @@
     </div>
     <div class="footer-div"></div>
     <div class="footer-base">
-      <span>© 2025 Anima Estúdio de Bem-Estar Mental. Todos os direitos reservados.</span>
+      <span>© 2025 Raízes Estúdio de Bem-Estar Mental. Todos os direitos reservados.</span>
       <span>Feito com ✦ em São Paulo</span>
     </div>
   </footer>
